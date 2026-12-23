@@ -1,18 +1,18 @@
 # Lumora AI
 
-Lumora AI is an Android app built with Jetpack Compose and a clean, feature-based architecture. This repository currently focuses on the foundation layer for Phase 2: UI structure, navigation, reusable components, and fake local data. There is no Firebase, AI integration, Room, Retrofit, or network dependency in this phase.
+Lumora AI is an Android app built with Jetpack Compose and a clean, feature-based architecture. This repository contains the Android application. The Gradle configuration includes Firebase, Room, Google Play Billing, and ML Kit dependencies; the presence of dependencies does not establish that every integration is operational. The backend is maintained in the separate [Lumora AI backend repository](https://github.com/deeperzz8356/LumoraAi-backend).
 
 ## Tech Stack
 
 ## Paid billing security
 
 The Android app uses Google Play Billing for `SUBS` and `INAPP` products. It
-never sends client-controlled credit amounts. The `backend/` FastAPI service
+never sends client-controlled credit amounts. The separately maintained FastAPI service
 is the verification boundary: it authenticates Firebase ID tokens, verifies
 purchase tokens with the Google Play Developer API, maps product IDs to
 server-side entitlements, and records purchase tokens uniquely before
 fulfillment. Configure its service-account paths, package name, catalog JSON,
-and database path as documented in `backend/README.md`; deploy it behind TLS.
+and database path as documented in the backend repository; deploy it behind TLS.
 Do not enable paid access until this endpoint is deployed and tested.
 
 ## Tester unlimited access
@@ -34,13 +34,13 @@ accounts in Firebase Authentication and share credentials securely.
 - AndroidX Lifecycle
 - Navigation Compose
 - Gradle Kotlin DSL
-- Android SDK 35
+- Compile and target SDK 36
 - Min SDK 24
 - Java 11 / Kotlin JVM 11
 
 ## Architecture
 
-The app is organized around a layered package structure:
+The following structure describes the original foundation and may need updating as implementation changes. The app is organized around a layered package structure:
 
 - `core/` for shared UI, navigation, theme, utilities, constants, and design system pieces
 - `feature/` for screen-level feature modules
@@ -107,9 +107,9 @@ The current navigation flow is:
 
 `Splash -> Onboarding -> Home -> Create Hub -> Text To Image -> Image To Video -> Text To Video -> Templates -> Queue -> Result -> History -> Credits -> Notifications -> Subscription -> Profile -> Settings`
 
-## Fake Data
+## Earlier foundation notes
 
-The app uses fake in-memory data to keep the foundation layer isolated from backend and storage work.
+The following foundation-layer notes describe the original UI development plan. They may not reflect the current runtime implementation and should be checked against the source.
 
 Included fake models include:
 
@@ -181,6 +181,8 @@ Each screen folder contains:
 
 ## Build
 
+Open the project in Android Studio with SDK 36 installed. Service-specific configuration may be required; these commands have not been independently tested.
+
 ### Debug APK
 
 ```bash
@@ -199,9 +201,12 @@ Each screen folder contains:
 ./gradlew :app:compileDebugKotlin
 ```
 
-## Notes
+## Current status and security
 
-- MainActivity only hosts the theme and navigation graph.
-- Screens rely on fake local data only.
-- This phase intentionally avoids Firebase, AI, Room, and Retrofit.
-- The project is ready for Phase 3 Firebase integration without restructuring the app layout.
+The app integrates external services and requires project-specific configuration. Build and integration behavior have not been independently verified in this documentation update.
+
+The Gradle configuration reads API keys from `local.properties` into `BuildConfig`. Values embedded in an APK can be extracted; do not treat this as a safe location for provider secrets. Restrict or rotate keys as appropriate and move secret-bearing operations to a server.
+
+## Demo
+
+Add current app screenshots or a short recording here.
