@@ -4,6 +4,16 @@ Lumora AI is an Android app built with Jetpack Compose and a clean, feature-base
 
 ## Tech Stack
 
+- Kotlin
+- Jetpack Compose
+- Material 3
+- AndroidX Lifecycle
+- Navigation Compose
+- Gradle Kotlin DSL
+- Compile and target SDK 36
+- Min SDK 24
+- Java 11 / Kotlin JVM 11
+
 ## Paid billing security
 
 The Android app uses Google Play Billing for `SUBS` and `INAPP` products. It
@@ -28,15 +38,7 @@ This only grants the tester entitlement after the user signs in with Firebase.
 Do not put passwords in the repository or in `local.properties`; create tester
 accounts in Firebase Authentication and share credentials securely.
 
-- Kotlin
-- Jetpack Compose
-- Material 3
-- AndroidX Lifecycle
-- Navigation Compose
-- Gradle Kotlin DSL
-- Compile and target SDK 36
-- Min SDK 24
-- Java 11 / Kotlin JVM 11
+
 
 ## Architecture
 
